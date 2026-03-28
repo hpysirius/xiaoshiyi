@@ -343,16 +343,16 @@
     <div class="label">岁</div>
   </div>
   <div class="stat-card">
+    <div class="num" id="age-since-3years">-</div>
+    <div class="label">天</div>
+  </div>
+  <div class="stat-card">
     <div class="num" id="age-days">-</div>
-    <div class="label">已活天数</div>
+    <div class="label">距离出生天数</div>
   </div>
   <div class="stat-card">
     <div class="num" id="next-birthday">-</div>
     <div class="label">天后生日</div>
-  </div>
-  <div class="stat-card">
-    <div class="num" id="photos-count">24</div>
-    <div class="label">张照片</div>
   </div>
 </div>
 
@@ -575,6 +575,12 @@ function updateStats() {
   const days = Math.floor((now - BIRTHDAY) / 86400000);
   document.getElementById('age-days').textContent = days;
 
+  // Days since 3 years old
+  const thirdBirthday = new Date(BIRTHDAY);
+  thirdBirthday.setFullYear(thirdBirthday.getFullYear() + 3);
+  const daysSince3Years = now >= thirdBirthday ? Math.floor((now - thirdBirthday) / 86400000) : 0;
+  document.getElementById('age-since-3years').textContent = daysSince3Years;
+
   // Next birthday
   let nextB = new Date(now.getFullYear(), BIRTHDAY.getMonth(), BIRTHDAY.getDate());
   if (nextB <= now) nextB.setFullYear(nextB.getFullYear() + 1);
@@ -636,7 +642,6 @@ function renderGallery() {
     gallery.appendChild(item);
   });
   document.querySelector('.gallery-section h2').textContent = `📸 精彩瞬间 · ${photos.length} 张`;
-  document.getElementById('photos-count').textContent = photos.length;
 }
 
 // ===== Lightbox =====

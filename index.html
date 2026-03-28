@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小十一的成长时光 ✨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap');
+
+  :root {
+    --primary: #e8457a;
+    --secondary: #ff7eb3;
+    --accent: #ff9a3c;
+    --bg: #fff5f0;
+    --bg2: #ffe8d6;
+    --card-bg: rgba(255,255,255,0.75);
+    --card-border: rgba(232,69,122,0.15);
+    --text: #4a2040;
+    --text-dim: #8c6078;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', 'ZCOOL KuaiLe', sans-serif;
+    background: linear-gradient(160deg, #fff5f0 0%, #ffe0ec 30%, #ffd4a8 60%, #ffe8d6 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== Animated Stars Background ===== */
+  #stars-canvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+
+  /* ===== Header ===== */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 60px 20px 20px;
+  }
+  .hero h1 {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    0% { filter: drop-shadow(0 0 8px rgba(167,139,250,0.4)); }
+    100% { filter: drop-shadow(0 0 20px rgba(244,114,182,0.6)); }
+  }
+  .hero .subtitle {
+    margin-top: 8px; font-size: 1.1rem; color: var(--text-dim);
+    font-weight: 300; letter-spacing: 2px;
+  }
+  .hero .birth-info {
+    margin-top: 10px; font-size: 0.9rem; color: var(--primary);
+    opacity: 0.8;
+  }
+
+  /* ===== Stats Row ===== */
+  .stats {
+    position: relative; z-index: 1;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+    padding: 30px 20px 20px;
+  }
+  .stat-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    text-align: center;
+    min-width: 150px;
+    flex: 1;
+    max-width: 200px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(232,69,122,0.08);
+  }
+  .stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(232,69,122,0.2);
+  }
+  .stat-card .num {
+    font-size: 2.4rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-card .label {
+    font-size: 0.82rem; color: var(--text-dim); margin-top: 4px;
+  }
+
+  /* ===== Gaokao Countdown - Big Section ===== */
+  .gaokao-section {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 30px 20px 40px;
+  }
+  .gaokao-label {
+    font-size: 1.1rem; color: var(--text-dim);
+    margin-bottom: 8px; letter-spacing: 3px;
+  }
+  .gaokao-label span { color: var(--accent); }
+
+  .countdown-wrap {
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .countdown-digit-group {
+    display: flex; gap: 4px; align-items: center;
+  }
+  .countdown-sep {
+    font-family: 'Orbitron', monospace;
+    font-size: 3rem; font-weight: 700;
+    color: var(--primary); opacity: 0.6;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .digit-box {
+    width: 64px; height: 84px;
+    perspective: 400px;
+    position: relative;
+  }
+  .digit-box .digit-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #e8457a 0%, #d63370 49.5%, #c42864 50.5%, #ff7eb3 100%);
+    border: 2px solid rgba(232,69,122,0.4);
+    box-shadow: 0 4px 15px rgba(232,69,122,0.25), inset 0 0 10px rgba(0,0,0,0.1);
+  }
+  .digit-box .digit-inner::after {
+    content: '';
+    position: absolute; left: 0; top: 49.5%;
+    width: 100%; height: 1px;
+    background: rgba(0,0,0,0.15);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .digit-box .digit-value {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 2.8rem; font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .digit-box.flip .digit-inner {
+    animation: flipDigit 0.6s ease-in-out;
+  }
+  @keyframes flipDigit {
+    0% { transform: rotateX(0); }
+    50% { transform: rotateX(-90deg); opacity: 0.5; }
+    51% { transform: rotateX(90deg); opacity: 0.5; }
+    100% { transform: rotateX(0); opacity: 1; }
+  }
+
+  .countdown-unit {
+    display: flex; flex-direction: column; align-items: center;
+    margin: 0 8px;
+  }
+  .countdown-unit-label {
+    font-size: 0.75rem; color: var(--text-dim);
+    margin-top: 6px; letter-spacing: 1px;
+  }
+
+  .gaokao-date-note {
+    margin-top: 18px; font-size: 0.85rem; color: var(--text-dim);
+    opacity: 0.7;
+  }
+  .gaokao-date-note strong { color: var(--primary); }
+
+  /* ===== Gallery ===== */
+  .gallery-section {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  .gallery-section h2 {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    text-align: center; font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: var(--primary);
+  }
+
+  .gallery {
+    columns: 3; column-gap: 16px;
+  }
+  @media (max-width: 768px) { .gallery { columns: 2; } }
+  @media (max-width: 480px) { .gallery { columns: 1; } }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(.25,.8,.25,1), box-shadow 0.4s;
+    animation: fadeUp 0.6s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .gallery-item:hover {
+    transform: scale(1.04) rotate(-1deg);
+    box-shadow: 0 20px 60px rgba(232,69,122,0.25);
+    z-index: 2;
+  }
+  .gallery-item img {
+    width: 100%; display: block;
+    transition: filter 0.4s;
+  }
+  .gallery-item:hover img {
+    filter: brightness(1.1) saturate(1.2);
+  }
+  .gallery-item .overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 20px 14px 12px;
+    background: linear-gradient(transparent, rgba(74,32,64,0.8));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .overlay { opacity: 1; }
+  .gallery-item .overlay .age-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff; font-size: 0.75rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 4px;
+  }
+  .gallery-item .overlay .desc {
+    font-size: 0.82rem; color: rgba(255,255,255,0.85);
+  }
+
+  /* ===== Lightbox ===== */
+  .lightbox {
+    display: none; position: fixed; z-index: 100;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(74,32,64,0.92);
+    backdrop-filter: blur(8px);
+    justify-content: center; align-items: center;
+    flex-direction: column;
+    animation: fadeIn 0.3s;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img {
+    max-width: 90vw; max-height: 80vh;
+    border-radius: 12px;
+    box-shadow: 0 0 60px rgba(232,69,122,0.3);
+    animation: zoomIn 0.4s cubic-bezier(.25,.8,.25,1);
+  }
+  @keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  .lightbox .close-btn {
+    position: absolute; top: 20px; right: 30px;
+    font-size: 2rem; color: #fff; cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .lightbox .close-btn:hover { transform: rotate(90deg); }
+  .lightbox .lb-info {
+    margin-top: 16px; text-align: center; color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+  }
+  .lightbox .nav-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-size: 2.5rem; color: rgba(255,255,255,0.6); cursor: pointer;
+    padding: 20px; user-select: none;
+    transition: color 0.3s;
+  }
+  .lightbox .nav-btn:hover { color: #fff; }
+  .lightbox .nav-prev { left: 10px; }
+  .lightbox .nav-next { right: 10px; }
+
+  /* ===== Add Photo Button ===== */
+  .add-photo-area {
+    position: relative; z-index: 1;
+    text-align: center; padding: 20px 0 60px;
+  }
+  .add-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff; border: none; padding: 14px 32px;
+    border-radius: 50px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .add-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 30px rgba(232,69,122,0.4);
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 30px 20px;
+    color: var(--text-dim); font-size: 0.8rem;
+    border-top: 1px solid rgba(232,69,122,0.15);
+  }
+
+  /* ===== Sparkle Particles ===== */
+  .sparkle {
+    position: fixed; z-index: 99; pointer-events: none;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: sparkleFade 0.8s ease forwards;
+  }
+  @keyframes sparkleFade {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0) translateY(-30px); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>🌟 小十一的时光胶囊 🌟</h1>
+  <div class="subtitle">每一帧成长，都是宇宙的礼物</div>
+  <div class="birth-info">🎂 2022年11月11日 15:28 · 光棍节的小奇迹</div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stat-card">
+    <div class="num" id="age-years">-</div>
+    <div class="label">岁</div>
+  </div>
+  <div class="stat-card">
+    <div class="num" id="age-days">-</div>
+    <div class="label">已活天数</div>
+  </div>
+  <div class="stat-card">
+    <div class="num" id="next-birthday">-</div>
+    <div class="label">天后生日</div>
+  </div>
+  <div class="stat-card">
+    <div class="num" id="photos-count">24</div>
+    <div class="label">张照片</div>
+  </div>
+</div>
+
+<!-- Gaokao Countdown -->
+<div class="gaokao-section">
+  <div class="gaokao-label">📚 距离 <span>高考</span> 还有</div>
+  <div class="countdown-wrap" id="countdown-wrap">
+    <!-- Filled by JS -->
+  </div>
+  <div class="gaokao-date-note">目标：<strong id="gaokao-date-text"></strong></div>
+</div>
+
+<!-- Gallery -->
+<div class="gallery-section">
+  <h2>📸 精彩瞬间 · 24 张</h2>
+  <div class="gallery" id="gallery"></div>
+</div>
+
+<!-- Add Photo -->
+<div class="add-photo-area">
+  <button class="add-btn" onclick="document.getElementById('file-input').click()">
+    ➕ 添加照片
+  </button>
+  <input type="file" id="file-input" accept="image/*" multiple style="display:none">
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close-btn" onclick="closeLightbox()">✕</span>
+  <span class="nav-btn nav-prev" onclick="navLightbox(-1)">‹</span>
+  <span class="nav-btn nav-next" onclick="navLightbox(1)">›</span>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-info" id="lb-info"></div>
+</div>
+
+<footer>
+  Made with 💜 for 小十一 · 愿你永远闪闪发光
+</footer>
+
+<script>
+// ===== Config =====
+const BIRTHDAY = new Date(2022, 10, 11, 15, 28); // 2022-11-11 15:28
+const GAOKAO_DATE = new Date(2041, 5, 7, 9, 0);   // ~18岁那年高考
+
+// ===== Stars Background =====
+(function() {
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  function initStars() {
+    stars = [];
+    const colors = ['#e8457a','#ff7eb3','#ff9a3c','#fbbf24','#a78bfa','#f472b6'];
+    for (let i = 0; i < 80; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 4 + 2,
+        speed: Math.random() * 0.3 + 0.05,
+        alpha: Math.random() * 0.3 + 0.1,
+        delta: Math.random() * 0.008 + 0.002,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 2
+      });
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.alpha += s.delta;
+      if (s.alpha >= 0.4 || s.alpha <= 0.05) s.delta = -s.delta;
+      s.y -= s.speed;
+      s.rot += s.rotSpeed;
+      if (s.y < -10) { s.y = canvas.height + 10; s.x = Math.random() * canvas.width; }
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.rot * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, s.alpha);
+      // Draw a cute star/bubble shape
+      ctx.beginPath();
+      ctx.fillStyle = s.color;
+      if (s.r > 4) {
+        // Star shape
+        for (let j = 0; j < 5; j++) {
+          const angle = (j * 72 - 90) * Math.PI / 180;
+          const innerAngle = ((j * 72) + 36 - 90) * Math.PI / 180;
+          ctx.lineTo(Math.cos(angle) * s.r, Math.sin(angle) * s.r);
+          ctx.lineTo(Math.cos(innerAngle) * s.r * 0.4, Math.sin(innerAngle) * s.r * 0.4);
+        }
+        ctx.closePath();
+      } else {
+        ctx.arc(0, 0, s.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', () => { resize(); initStars(); });
+  resize(); initStars(); draw();
+})();
+
+// ===== Flip Countdown =====
+let prevDigits = {};
+
+function buildCountdown(units) {
+  const wrap = document.getElementById('countdown-wrap');
+  wrap.innerHTML = '';
+  units.forEach((u, ui) => {
+    const group = document.createElement('div');
+    group.style.display = 'flex';
+    group.style.flexDirection = 'column';
+    group.style.alignItems = 'center';
+
+    const digitRow = document.createElement('div');
+    digitRow.className = 'countdown-digit-group';
+
+    const strVal = String(u.value).padStart(u.digits, '0');
+    for (let i = 0; i < strVal.length; i++) {
+      const box = document.createElement('div');
+      box.className = 'digit-box';
+      box.id = `digit-${u.label}-${i}`;
+      box.innerHTML = `<div class="digit-inner"><div class="digit-value">${strVal[i]}</div></div>`;
+      digitRow.appendChild(box);
+    }
+    group.appendChild(digitRow);
+
+    const lbl = document.createElement('div');
+    lbl.className = 'countdown-unit-label';
+    lbl.textContent = u.label;
+    group.appendChild(lbl);
+
+    wrap.appendChild(group);
+
+    // Separator (except last)
+    if (ui < units.length - 1) {
+      const sep = document.createElement('div');
+      sep.className = 'countdown-sep';
+      sep.textContent = ':';
+      sep.style.marginBottom = '18px';
+      wrap.appendChild(sep);
+    }
+  });
+}
+
+function updateCountdownDigits(units) {
+  units.forEach(u => {
+    const strVal = String(u.value).padStart(u.digits, '0');
+    for (let i = 0; i < strVal.length; i++) {
+      const key = `${u.label}-${i}`;
+      const box = document.getElementById(`digit-${u.label}-${i}`);
+      if (!box) continue;
+      const valEl = box.querySelector('.digit-value');
+      if (prevDigits[key] !== strVal[i]) {
+        box.classList.remove('flip');
+        void box.offsetWidth; // reflow
+        box.classList.add('flip');
+        setTimeout(() => {
+          valEl.textContent = strVal[i];
+        }, 300);
+        prevDigits[key] = strVal[i];
+      }
+    }
+  });
+}
+
+function getCountdownUnits() {
+  const now = new Date();
+  let diff = GAOKAO_DATE - now;
+  if (diff < 0) diff = 0;
+
+  const totalSec = Math.floor(diff / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+
+  return [
+    { label: '天', value: days, digits: 4 },
+    { label: '时', value: hours, digits: 2 },
+    { label: '分', value: mins, digits: 2 },
+    { label: '秒', value: secs, digits: 2 },
+  ];
+}
+
+function tickCountdown() {
+  const units = getCountdownUnits();
+  if (!document.getElementById('countdown-wrap').children.length) {
+    buildCountdown(units);
+    // Init prev digits
+    units.forEach(u => {
+      const strVal = String(u.value).padStart(u.digits, '0');
+      for (let i = 0; i < strVal.length; i++) {
+        prevDigits[`${u.label}-${i}`] = strVal[i];
+      }
+    });
+  }
+  updateCountdownDigits(units);
+}
+
+// Gaokao date text
+document.getElementById('gaokao-date-text').textContent =
+  `${GAOKAO_DATE.getFullYear()}年${GAOKAO_DATE.getMonth()+1}月${GAOKAO_DATE.getDate()}日`;
+
+// ===== Stats =====
+function updateStats() {
+  const now = new Date();
+
+  // Age
+  let years = now.getFullYear() - BIRTHDAY.getFullYear();
+  const bThisYear = new Date(now.getFullYear(), BIRTHDAY.getMonth(), BIRTHDAY.getDate());
+  if (now < bThisYear) years--;
+  document.getElementById('age-years').textContent = years;
+
+  // Days alive
+  const days = Math.floor((now - BIRTHDAY) / 86400000);
+  document.getElementById('age-days').textContent = days;
+
+  // Next birthday
+  let nextB = new Date(now.getFullYear(), BIRTHDAY.getMonth(), BIRTHDAY.getDate());
+  if (nextB <= now) nextB.setFullYear(nextB.getFullYear() + 1);
+  const daysToB = Math.ceil((nextB - now) / 86400000);
+  document.getElementById('next-birthday').textContent = daysToB;
+}
+
+// ===== Photo Data (24 demo photos) =====
+let photos = [];
+const demoPhotos = [];
+const descs = [
+  '刚出生的小天使 👶', '第一次睁开眼睛', '满月啦 🌙',
+  '第一次笑出声 😊', '百天纪念', '会翻身了！',
+  '第一次吃辅食 🥄', '会坐啦', '长出第一颗牙 🦷',
+  '一周岁生日 🎂', '第一步！', '第一次叫妈妈',
+  '会跑了 🏃', '去动物园 🦁', '第一次画画',
+  '两岁生日 🎈', '上幼儿园第一天', '学会自己吃饭',
+  '儿童节表演 🎭', '第一次游泳 🏊', '堆雪人 ⛄',
+  '三岁生日', '认字啦 📖', '小画家作品展 🎨'
+];
+for (let i = 0; i < 24; i++) {
+  const monthOffset = Math.floor(i * 1.5);
+  const d = new Date(2022, 10 + monthOffset, Math.min(11 + (i * 3) % 28, 28));
+  if (d > new Date()) d.setFullYear(d.getFullYear() - 1);
+  demoPhotos.push({
+    url: `https://picsum.photos/seed/xyy${i}/${500 + (i % 3) * 100}/${400 + (i % 4) * 120}`,
+    date: d.toISOString().slice(0, 10),
+    desc: descs[i] || `成长瞬间 #${i + 1}`
+  });
+}
+
+function calcAge(birthday, photoDate) {
+  const b = new Date(birthday);
+  const p = new Date(photoDate);
+  let years = p.getFullYear() - b.getFullYear();
+  let months = p.getMonth() - b.getMonth();
+  if (months < 0) { years--; months += 12; }
+  if (years > 0) return `${years}岁${months > 0 ? months + '个月' : ''}`;
+  if (months > 0) return `${months}个月`;
+  return '新生儿';
+}
+
+function renderGallery() {
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '';
+  photos.forEach((p, i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.style.animationDelay = `${i * 0.05}s`;
+    const ageTag = calcAge(BIRTHDAY, p.date);
+    item.innerHTML = `
+      <img src="${p.url}" alt="${p.desc}" loading="lazy"
+           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%23ffe0ec%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23e8457a%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22>📷</text></svg>'">
+      <div class="overlay">
+        <div class="age-tag">${ageTag}</div>
+        <div class="desc">${p.desc || ''}</div>
+      </div>`;
+    item.addEventListener('click', () => openLightbox(i));
+    gallery.appendChild(item);
+  });
+  document.querySelector('.gallery-section h2').textContent = `📸 精彩瞬间 · ${photos.length} 张`;
+  document.getElementById('photos-count').textContent = photos.length;
+}
+
+// ===== Lightbox =====
+let currentIdx = 0;
+function openLightbox(idx) {
+  currentIdx = idx;
+  document.getElementById('lightbox').classList.add('active');
+  updateLightbox();
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function navLightbox(dir) {
+  currentIdx = (currentIdx + dir + photos.length) % photos.length;
+  updateLightbox();
+}
+function updateLightbox() {
+  const p = photos[currentIdx];
+  document.getElementById('lb-img').src = p.url;
+  const ageTag = calcAge(BIRTHDAY, p.date);
+  document.getElementById('lb-info').innerHTML = `${p.desc || ''} · ${ageTag} · ${p.date}`;
+}
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+
+// ===== Add Photos =====
+document.getElementById('file-input').addEventListener('change', function(e) {
+  Array.from(e.target.files).forEach(f => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      photos.push({
+        url: ev.target.result,
+        date: new Date().toISOString().slice(0, 10),
+        desc: f.name.replace(/\.[^.]+$/, '')
+      });
+      renderGallery();
+    };
+    reader.readAsDataURL(f);
+  });
+  e.target.value = '';
+});
+
+// ===== Sparkle on click =====
+document.addEventListener('click', e => {
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = (e.clientX + (Math.random() - 0.5) * 30) + 'px';
+    s.style.top = (e.clientY + (Math.random() - 0.5) * 30) + 'px';
+    s.style.width = s.style.height = (Math.random() * 6 + 3) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+});
+
+// ===== Init =====
+photos = [...demoPhotos];
+renderGallery();
+updateStats();
+tickCountdown();
+setInterval(tickCountdown, 1000);
+</script>
+</body>
+</html>
